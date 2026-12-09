@@ -3,8 +3,11 @@ import type { Locale } from "@/i18n";
 import { getContent } from "@/lib/content";
 import type { WhatsNewContent, WhatsNewItem } from "@/types/whats-new";
 
+import { publishedWhatsNew } from "./select-featured-whats-new";
+
 export async function getWhatsNew(locale: Locale): Promise<WhatsNewContent> {
-  return getContent<WhatsNewContent>(locale, "whats-new.json");
+  const content = await getContent<WhatsNewContent>(locale, "whats-new.json");
+  return { ...content, items: publishedWhatsNew(content.items, new Date()) };
 }
 
 export async function getWhatsNewItem(

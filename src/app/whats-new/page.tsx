@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { getWhatsNew } from "@/lib/whats-new";
 
+export const dynamic = "force-dynamic";
+
 export default async function WhatsNewPage() {
   const content = await getWhatsNew("en");
 
@@ -24,7 +26,7 @@ export default async function WhatsNewPage() {
               key={item.id}
               className="grid gap-7 border-b border-white/12 py-8 sm:grid-cols-[240px_minmax(0,1fr)] sm:items-center sm:gap-10"
             >
-              <Link
+              {item.image && <Link
                 href={item.externalUrl ?? `/whats-new/${item.slug}`}
                     target={item.externalUrl ? "_blank" : undefined}
                     rel={item.externalUrl ? "noopener noreferrer" : undefined}
@@ -33,15 +35,15 @@ export default async function WhatsNewPage() {
               >
                 <Image
                   src={item.image}
-                  alt={item.imageAlt}
+                  alt={item.imageAlt ?? ""}
                   fill
                   sizes="(max-width: 639px) calc(100vw - 32px), 240px"
-                  className="object-cover"
+                  className="object-contain"
                 />
-              </Link>
-              <div>
+              </Link>}
+              <div className={item.image ? undefined : "sm:col-span-2"}>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-neutral-400">
-                  {item.date} <span aria-hidden="true">&middot;</span> {item.category}
+                  {item.publicationDate ? new Date(item.publicationDate).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "long" }) : item.date} <span aria-hidden="true">&middot;</span> {item.category}
                   {item.source ? <> <span aria-hidden="true">&middot;</span> {item.source}</> : null}
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">

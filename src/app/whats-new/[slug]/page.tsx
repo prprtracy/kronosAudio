@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getWhatsNew, getWhatsNewItemBySlug } from "@/lib/whats-new";
+import { getWhatsNewItemBySlug } from "@/lib/whats-new";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const content = await getWhatsNew("en");
-  return content.items.map((item) => ({ slug: item.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -59,16 +56,16 @@ export default async function WhatsNewDetailPage({ params }: PageProps) {
           </div>
         </header>
 
-        <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden bg-neutral-950">
+        {item.image && <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden bg-neutral-950">
           <Image
             src={item.image}
-            alt={item.imageAlt}
+            alt={item.imageAlt ?? ""}
             fill
             priority
             sizes="(max-width: 1200px) calc(100vw - 32px), 1152px"
             className="object-contain"
           />
-        </div>
+        </div>}
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)] lg:gap-20">
           <div className="space-y-6 text-base leading-8 text-neutral-300 sm:text-lg sm:leading-9">
