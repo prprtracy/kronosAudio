@@ -1,11 +1,16 @@
 export interface WhatsNewItem {
   id: string;
+  publicationDate?: string;
+  eventStartDate?: string;
+  eventEndDate?: string;
+  eventTimezone?: string;
+  status?: "published" | "draft";
   date: string;
   category: string;
   title: string;
   summary: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   homeImage?: WhatsNewImage;
   slug: string;
   source?: string;

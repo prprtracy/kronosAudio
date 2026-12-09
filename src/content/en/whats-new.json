@@ -6,6 +6,83 @@
   },
   "items": [
     {
+      "id": "hanoi-audio-show-2026",
+      "slug": "hanoi-audio-show-2026",
+      "title": "KRONOS at Hanoi Audio Show 2026",
+      "publicationDate": "2026-12-02",
+      "date": "December 2, 2026",
+      "category": "Audio Show",
+      "location": "Hanoi, Vietnam",
+      "source": "Louis Desjardins",
+      "summary": "The KRONOS Perpetual Complete Analogue Solution is showcased at the Hanoi Audio Show alongside Lioa Audio electronics and horn loudspeakers, bringing together a system dedicated to exceptional analogue music reproduction.",
+      "image": "/media/whats-new/hanoi-audio-show-2026/perpetual-close-up.webp",
+      "imageAlt": "Front view of the KRONOS Perpetual turntable and its stacked platters at the Hanoi Audio Show",
+      "gallery": [
+        {
+          "image": "/media/whats-new/hanoi-audio-show-2026/exhibition-system.webp",
+          "alt": "KRONOS turntable between white horn loudspeakers at the Công Audio and LiOA Audio stand in Hanoi"
+        }
+      ]
+    },
+    {
+      "id": "guangzhou-high-end-show-2026",
+      "slug": "guangzhou-high-end-show-2026",
+      "title": "KRONOS at Guangzhou High End Show 2026",
+      "publicationDate": "2026-11-29",
+      "date": "November 29, 2026",
+      "category": "Audio Show",
+      "location": "Guangzhou, China",
+      "source": "GAV Ultra High End Bangkok, shared by Boonyarat Bojarus",
+      "summary": "The KRONOS Discovery Analog Solution and KRONOS Reference Phonostage come together at the Guangzhou High End Show 2026, presenting a complete vinyl playback experience that reveals the finest musical details, textures, and spatial qualities of the original recording.",
+      "image": "/media/whats-new/guangzhou-high-end-show-2026/poster.webp",
+      "imageAlt": "KRONOS Discovery turntable and Guangzhou skyline on the 2026 show poster"
+    },
+    {
+      "id": "audio-excess-perpetual-2026",
+      "slug": "audio-excess-perpetual-2026",
+      "title": "KRONOS Perpetual at Audio Excess, Switzerland",
+      "publicationDate": "2026-11-23",
+      "date": "December 12, 2026",
+      "category": "Listening Event",
+      "location": "Zwingen, Switzerland",
+      "source": "Audio Excess GmbH",
+      "summary": "Audio Excess invites music enthusiasts to a special listening event on December 12, 2026, at its showroom in Zwingen, Switzerland, featuring the KRONOS Perpetual alongside the Aries Cerat Homerus and Ampex ATR 102.",
+      "eventStartDate": "2026-12-12",
+      "eventEndDate": "2026-12-12",
+      "eventTimezone": "Europe/Zurich",
+      "body": [
+        "Audio Excess invites music enthusiasts to a special listening event on December 12, 2026, at its showroom in Zwingen, Switzerland, featuring the KRONOS Perpetual alongside the Aries Cerat Homerus and Ampex ATR 102.",
+        "The listening session starts at 14:00 local time. Discover KRONOS’ counter-rotating platter technology and its approach to precision analogue playback.",
+        "To register, contact info@audio-excess.ch or +41 78 873 19 60 and mention “Event 12.12”."
+      ],
+      "image": "/media/whats-new/audio-excess-perpetual-2026/perpetual.webp",
+      "imageAlt": "KRONOS Perpetual turntable playing a record at Audio Excess",
+      "gallery": [
+        {
+          "image": "/media/whats-new/audio-excess-perpetual-2026/showroom.webp",
+          "alt": "Listening system in the Audio Excess showroom in Zwingen"
+        }
+      ]
+    },
+    {
+      "id": "kronos-italy-audiogamma-2026",
+      "slug": "kronos-italy-audiogamma-2026",
+      "title": "KRONOS in Italy with Audiogamma",
+      "publicationDate": "2026-11-13",
+      "date": "November 19–25, 2026",
+      "category": "International News",
+      "location": "Italy",
+      "source": "Louis Desjardins",
+      "summary": "Louis Desjardins, founder of KRONOS Audio, announced a visit to Italy from November 19 to 25, 2026, to meet KRONOS customers alongside Guido and Mario Baccarelli of Audiogamma.",
+      "eventStartDate": "2026-11-19",
+      "eventEndDate": "2026-11-25",
+      "eventTimezone": "Europe/Rome",
+      "body": [
+        "Louis Desjardins, founder of KRONOS Audio, announced a visit to Italy from November 19 to 25, 2026, to meet KRONOS customers alongside Guido and Mario Baccarelli of Audiogamma.",
+        "The visit highlights KRONOS’ ongoing relationship with its international partners and analogue music community."
+      ]
+    },
+    {
       "id": "in-conversation-with-louis-desjardins",
       "date": "September 24, 2026",
       "category": "Press",
@@ -19,11 +96,12 @@
       "image": "/media/production/louis.jpg",
       "imageAlt": "Louis Desjardins, founder and CEO of Kronos Audio",
       "slug": "in-conversation-with-louis-desjardins",
-      "externalUrl": "https://yarlungrecords.substack.com/p/in-conversation-with-louis-desjardins"
+      "externalUrl": "https://yarlungrecords.substack.com/p/in-conversation-with-louis-desjardins",
+      "publicationDate": "2026-09-24"
     },
     {
       "id": "bav-hi-end-show-2026",
-      "date": "August 28\u201330, 2026",
+      "date": "August 28–30, 2026",
       "category": "Events",
       "title": "BAV HI-END SHOW 2026",
       "summary": "Meet Louis Desjardins, CEO, Founder and Head Designer of Kronos Audio, at BAV HI-END SHOW 2026 in Bangkok.",
@@ -38,7 +116,7 @@
         "room": "Thai Borromphimarn 3"
       },
       "body": [
-        "Kronos Audio is pleased to join BAV HI-END SHOW 2026 in Bangkok from August 28\u201330, 2026.",
+        "Kronos Audio is pleased to join BAV HI-END SHOW 2026 in Bangkok from August 28–30, 2026.",
         "Meet our special guest, Louis Desjardins, CEO, Founder and Head Designer of Kronos Audio, and experience a carefully selected system featuring exceptional ultra-high-end audio components.",
         "We look forward to welcoming visitors for three days of music, discovery and uncompromising analogue playback."
       ],
@@ -51,7 +129,10 @@
           "image": "/media/whats-new/bav-hi-end-show-2026/aug282026-2.jpg",
           "alt": "Kronos Perpetual turntable presentation for BAV HI-END SHOW 2026"
         }
-      ]
+      ],
+      "eventStartDate": "2026-08-28",
+      "eventEndDate": "2026-08-30",
+      "eventTimezone": "Asia/Bangkok"
     }
   ]
 }
