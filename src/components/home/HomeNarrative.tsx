@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { HomeNarrativeSection } from "@/types/home";
 import type { HomeSlide } from "@/types/home";
 
@@ -98,22 +98,54 @@ function ActionButtons({
 function SlideshowPanel({
   s,
   slides,
-  activeIndex,
-  totalSlides,
-  onPrev,
-  onNext,
-  onGoTo,
 }: {
   s: HomeNarrativeSection;
   slides: HomeSlide[];
-  activeIndex: number;
-  totalSlides: number;
-  onPrev: () => void;
-  onNext: () => void;
-  onGoTo: (i: number) => void;
 }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [manual, setManual] = useState(false);
+  const totalSlides = slides.length;
+  const ms = clamp(s.slideshowAutoplayMs ?? 4500, 2000, 12000);
+
+  useEffect(() => {
+    const element = panel.current;
+    if (!element || manual || totalSlides <= 1) return;
+
+    let inView = false;
+    let timer: number | undefined;
+    const updatePlayback = () => {
+      if (!inView || document.hidden) {
+        window.clearInterval(timer);
+        timer = undefined;
+      } else if (timer === undefined) {
+        timer = window.setInterval(() => {
+          setActiveIndex((index) => (index + 1) % totalSlides);
+        }, ms);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", updatePlayback);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
+      window.clearInterval(timer);
+    };
+  }, [manual, ms, totalSlides]);
+
+  // Manual navigation keeps autoplay off, including after re-entering the viewport.
+  const onGoTo = (index: number) => {
+    setManual(true);
+    setActiveIndex((index + totalSlides) % totalSlides);
+  };
+
   return (
-    <div className="w-full max-w-full">
+    <div ref={panel} className="w-full max-w-full">
       <div className="relative w-full max-w-full rounded-3xl border border-white/10 bg-black/25 overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/10" />
 
@@ -128,7 +160,7 @@ function SlideshowPanel({
                     src={slide.src}
                     alt={slide.alt ?? ""}
                     fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    sizes="(min-width: 1400px) 560px, (min-width: 1024px) 40vw, 100vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-br from-black/10 via-transparent to-black/55" />
@@ -202,7 +234,7 @@ function SlideshowPanel({
             <button
               type="button"
               aria-label="Previous"
-              onClick={onPrev}
+              onClick={() => onGoTo(activeIndex - 1)}
               className={clsx(
                 "absolute left-3 top-1/2 hidden -translate-y-1/2 lg:flex",
                 "h-9 w-9 rounded-full",
@@ -217,7 +249,7 @@ function SlideshowPanel({
             <button
               type="button"
               aria-label="Next"
-              onClick={onNext}
+              onClick={() => onGoTo(activeIndex + 1)}
               className={clsx(
                 "absolute right-3 top-1/2 hidden -translate-y-1/2 lg:flex",
                 "h-9 w-9 rounded-full",
@@ -276,36 +308,6 @@ export function HomeNarrative({
   locale: string;
   startIndex?: number;
 }) {
-  const [slideIndexById, setSlideIndexById] = useState<Record<string, number>>(
-    {}
-  );
-
-  const timers = useRef<Record<string, number | null>>({});
-
-  const setSlideIndex = (id: string, next: number, total: number) => {
-    setSlideIndexById((prev) => ({
-      ...prev,
-      [id]: ((next % total) + total) % total,
-    }));
-  };
-
-  const stopTimer = (id: string) => {
-    const t = timers.current[id];
-    if (t) window.clearInterval(t);
-    timers.current[id] = null;
-  };
-
-  const startTimer = (id: string, total: number, ms: number) => {
-    stopTimer(id);
-    if (total <= 1) return;
-    timers.current[id] = window.setInterval(() => {
-      setSlideIndexById((prev) => {
-        const cur = prev[id] ?? 0;
-        return { ...prev, [id]: (cur + 1) % total };
-      });
-    }, ms);
-  };
-
   return (
     <div>
       {sections.map((s: HomeNarrativeSection, idx: number) => {
@@ -321,37 +323,7 @@ export function HomeNarrative({
 
         const slides: HomeSlide[] = Array.isArray(s.slides) ? s.slides : [];
         const isSlideshow = s.view === "slideshow" && slides.length > 0;
-        const totalSlides = slides.length;
-        const activeIndex = slideIndexById[s.id] ?? 0;
-
         const hasVisualPanel = isGrid4 || isSlideshow;
-
-     
-        useEffect(() => {
-          if (!isSlideshow) return;
-          const ms = clamp(s.slideshowAutoplayMs ?? 4500, 2000, 12000);
-          startTimer(s.id, totalSlides, ms);
-          return () => stopTimer(s.id);
-          // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, [s.id, isSlideshow, totalSlides, s.slideshowAutoplayMs]);
-
-        const goPrev = () => {
-          if (!isSlideshow) return;
-          stopTimer(s.id);
-          setSlideIndex(s.id, activeIndex - 1, totalSlides);
-        };
-
-        const goNext = () => {
-          if (!isSlideshow) return;
-          stopTimer(s.id);
-          setSlideIndex(s.id, activeIndex + 1, totalSlides);
-        };
-
-        const goTo = (i: number) => {
-          if (!isSlideshow) return;
-          stopTimer(s.id);
-          setSlideIndex(s.id, i, totalSlides);
-        };
 
         return (
           <section
@@ -437,7 +409,7 @@ export function HomeNarrative({
                     </div>
 
                     {/* ✅ JSON actions */}
-                    <ActionButtons actions={(s as any).actions} locale={locale} />
+                    <ActionButtons actions={s.actions} locale={locale} />
                   </div>
 
                   {/* RIGHT — Grid4 view */}
@@ -476,7 +448,7 @@ export function HomeNarrative({
                                 src={src}
                                 alt=""
                                 fill
-                                sizes="(min-width: 1024px) 25vw, 50vw"
+                                sizes="(min-width: 1280px) 320px, (min-width: 1024px) 25vw, 50vw"
                                 className={clsx(
                                   "transition-transform duration-500",
                                   isMuseum
@@ -524,15 +496,7 @@ export function HomeNarrative({
                         isTextRight ? "lg:order-1" : "lg:order-2"
                       )}
                     >
-                      <SlideshowPanel
-                        s={s}
-                        slides={slides}
-                        activeIndex={activeIndex}
-                        totalSlides={totalSlides}
-                        onPrev={goPrev}
-                        onNext={goNext}
-                        onGoTo={goTo}
-                      />
+                      <SlideshowPanel s={s} slides={slides} />
                     </div>
                   )}
                 </div>

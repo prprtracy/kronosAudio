@@ -58,7 +58,7 @@ export function ProductZigZagRow({
             src={img}
             alt={`${product.name} turntable`}
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
             className="object-cover opacity-95 group-hover:opacity-100 transition-opacity"
             priority={product.slug === "discovery"}
           />

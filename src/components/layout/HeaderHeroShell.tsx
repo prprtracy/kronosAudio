@@ -86,9 +86,10 @@ export function HeaderHeroShell({ navItems }: Props) {
                 closeMobileMenu();
               }}
             >
-              <Image src="/media/logo-icon.png" alt="" width={32} height={32} />
+              <Image src="/media/logo-icon.png" alt="" width={32} height={32} unoptimized />
               <Image
                 src="/media/logo-retina.png"
+                unoptimized
                 alt="Kronos Audio"
                 width={140}
                 height={32}
@@ -210,6 +211,7 @@ export function HeaderHeroShell({ navItems }: Props) {
                           <div className="relative h-[190px] w-full overflow-hidden rounded-lg border border-white/10 bg-black">
                             <Image
                               src={activeLeft.previewImage}
+                              sizes="(min-width: 1152px) 620px, max(300px, calc(100vw - 532px))"
                               alt={activeLeft.label}
                               fill
                               className="rounded-lg object-cover"
