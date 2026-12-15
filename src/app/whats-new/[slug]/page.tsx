@@ -100,7 +100,12 @@ export default async function WhatsNewDetailPage({ params }: PageProps) {
               <blockquote cite={item.sourceUrl} className="font-serif text-3xl italic leading-snug text-neutral-100">
                 “{item.quote}”
               </blockquote>
-              <figcaption className="mt-4 text-sm text-amber-400">{item.source}</figcaption>
+              <figcaption className="mt-4 flex items-center gap-3 text-sm text-amber-400">
+                {item.sourceLogo && (
+                  <Image src={item.sourceLogo} alt="" width={48} height={48} />
+                )}
+                {item.source}
+              </figcaption>
             </figure>
           )}
           {item.venue ? (

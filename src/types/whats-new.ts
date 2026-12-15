@@ -16,6 +16,7 @@ export interface WhatsNewItem {
   source?: string;
   externalUrl?: string;
   sourceUrl?: string;
+  sourceLogo?: string;
   quote?: string;
   leadImages?: WhatsNewImage[];
   location?: string;
