@@ -15,6 +15,9 @@ export interface WhatsNewItem {
   slug: string;
   source?: string;
   externalUrl?: string;
+  sourceUrl?: string;
+  quote?: string;
+  leadImages?: WhatsNewImage[];
   location?: string;
   venue?: {
     name: string;

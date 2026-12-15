@@ -6,6 +6,34 @@
   },
   "items": [
     {
+      "id": "pt-audio-best-turntables-2026",
+      "slug": "pt-audio-best-turntables-2026",
+      "title": "pt.AUDIO Names KRONOS Perpetual One of 2026’s Best Turntables",
+      "publicationDate": "2026-12-13",
+      "date": "December 13, 2026",
+      "category": "Buyers Guide",
+      "source": "pt.AUDIO",
+      "sourceUrl": "https://pt.audio/2026/12/13/2026s-best-turntables-buyers-guide/",
+      "summary": "In its 2026 buyers guide, pt.AUDIO praises the Perpetual for how closely it approaches the performance of the KRONOS Discovery in a more compact design.",
+      "quote": "One of 2026’s best turntables.",
+      "body": [
+        "When Louis Desjardins designed the Perpetual, he set out to bring what he had learned from the Discovery to a smaller turntable.",
+        "For the pt.AUDIO reviewer, the comparison was personal. He owns a KRONOS Discovery LS and found that the Perpetual delivered nearly all the performance he knew from his own turntable."
+      ],
+      "leadImages": [
+        {
+          "image": "/media/whats-new/pt-audio-best-turntables-2026/detail.jpg",
+          "alt": "Close-up of the Perpetual platter, record clamp and tonearm"
+        },
+        {
+          "image": "/media/whats-new/pt-audio-best-turntables-2026/front.jpg",
+          "alt": "Front view of the KRONOS Perpetual with its stacked platters and illuminated controls"
+        }
+      ],
+      "image": "/media/whats-new/pt-audio-best-turntables-2026/cover.jpg",
+      "imageAlt": "Black-and-white close-up of the KRONOS Perpetual with the red pt.AUDIO Buyer’s Guide badge"
+    },
+    {
       "id": "hanoi-audio-show-2026",
       "slug": "hanoi-audio-show-2026",
       "title": "KRONOS at Hanoi Audio Show 2026",

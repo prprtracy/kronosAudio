@@ -56,7 +56,22 @@ export default async function WhatsNewDetailPage({ params }: PageProps) {
           </div>
         </header>
 
-        {item.image && <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden bg-neutral-950">
+        {item.leadImages?.length ? (
+          <div className="mt-12 grid gap-4 sm:grid-cols-[1.24fr_1fr]">
+            {item.leadImages.map(({ image, alt }) => (
+              <div key={image} className="relative aspect-[4/3] first:aspect-[600/364]">
+                <Image
+                  src={image}
+                  alt={alt}
+                  fill
+                  priority
+                  sizes="(max-width: 639px) 100vw, (max-width: 1200px) 55vw, 600px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        ) : item.image && <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden bg-neutral-950">
           <Image
             src={item.image}
             alt={item.imageAlt ?? ""}
@@ -72,8 +87,22 @@ export default async function WhatsNewDetailPage({ params }: PageProps) {
             {(item.body ?? [item.summary]).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {item.sourceUrl && (
+              <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-block text-sm font-medium text-amber-400 hover:text-amber-200">
+                Read the full article on {item.source} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
 
+          {item.quote && (
+            <figure className="row-start-1 self-start border-t border-amber-400/70 pt-6 lg:col-start-2">
+              <blockquote cite={item.sourceUrl} className="font-serif text-3xl italic leading-snug text-neutral-100">
+                “{item.quote}”
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-amber-400">{item.source}</figcaption>
+            </figure>
+          )}
           {item.venue ? (
             <aside className="border-y border-white/12 py-7 lg:self-start">
               <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-amber-400/90">
